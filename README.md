@@ -1,13 +1,13 @@
 # skill-the-pain
 
-> Skills that stop AI from shipping sloppy UI and APIs. 93 real-world pain points, each with a fix.
+> Skills that stop AI from shipping sloppy UI and APIs. Real-world pain points, each with a fix.
 
 Dua skill untuk agen AI seperti Claude Code, supaya hasil kodenya tidak hanya bagus di demo. Frontend dan backend terpisah, jadi bisa dipasang salah satu atau keduanya.
 
 | Skill | Isi | Contoh masalah yang dicegah |
 |---|---|---|
-| [frontend-ui-quality](skills/frontend-ui-quality/SKILL.md) | 44 masalah UI | Isian modal hilang, tombol diam, filter hilang setelah Back, OTP tidak bisa di-paste |
-| [backend-api-quality](skills/backend-api-quality/SKILL.md) | 49 masalah API dan backend | Order ganda, data orang lain terbuka, stok minus, layanan luar tanpa timeout |
+| [frontend-ui-quality](skills/frontend-ui-quality/SKILL.md) | Masalah UI | Isian modal hilang, tombol diam, filter hilang setelah Back, OTP tidak bisa di-paste |
+| [backend-api-quality](skills/backend-api-quality/SKILL.md) | Masalah API dan backend | Order ganda, data orang lain terbuka, stok minus, layanan luar tanpa timeout |
 
 ## Pemasangan
 
@@ -43,23 +43,23 @@ skills/
 ├── frontend-ui-quality/
 │   ├── SKILL.md                        Alur kerja, prioritas, tes cepat
 │   └── references/
-│       ├── komponen-dan-form.md        1-11, 39-41
-│       ├── feedback-dan-overlay.md     12-14, 18-26
-│       ├── data-dan-navigasi.md        27-38
-│       ├── layout-dan-aksesibilitas.md 15-17, 42-44
+│       ├── komponen-dan-form.md        Komponen bawaan, form, login
+│       ├── feedback-dan-overlay.md     State, modal, toast
+│       ├── data-dan-navigasi.md        Tabel, filter, navigasi
+│       ├── layout-dan-aksesibilitas.md Layout, mobile, keterbacaan
 │       └── sumber.md
 └── backend-api-quality/
     ├── SKILL.md                        Alur kerja, prioritas, tes cepat
     └── references/
-        ├── error-dan-kontrak.md        1-5, 38-42
-        ├── data-dan-konsistensi.md     6-13
-        ├── keamanan.md                 14-25
-        ├── performa-dan-integrasi.md   26-37
-        ├── operasional.md              43-49
+        ├── error-dan-kontrak.md        Error, desain, dokumentasi
+        ├── data-dan-konsistensi.md     Data ganda, transaksi, uang
+        ├── keamanan.md                 Hak akses, validasi, secret
+        ├── performa-dan-integrasi.md   Beban, cache, pihak ketiga
+        ├── operasional.md              Log, deploy, migrasi, tes
         └── sumber.md
 ```
 
-Agen membaca `SKILL.md` lebih dulu, lalu hanya membuka referensi yang relevan. Setiap masalah punya nomor tetap supaya mudah dirujuk.
+Agen membaca `SKILL.md` lebih dulu, lalu hanya membuka referensi yang relevan. Setiap masalah punya nomor tetap supaya mudah dirujuk; masalah baru mendapat nomor berikutnya.
 
 ## Batasan
 

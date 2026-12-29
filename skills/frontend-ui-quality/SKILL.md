@@ -1,11 +1,11 @@
 ---
 name: frontend-ui-quality
-description: Mencegah dan memperbaiki 44 masalah UI yang sering dikeluhkan pengguna, dari dropdown bawaan browser, form, modal, toast, tabel, navigasi, login/OTP, sampai aksesibilitas. Gunakan setiap kali membuat, mengubah, atau mereview tampilan web (React, Vue, Svelte, Next.js, HTML/CSS), termasuk saat pengguna hanya bilang "buatkan form", "bikin halaman admin", "tambahkan modal", "tombolnya tidak bereaksi", "filter hilang setelah back", atau "rapikan UI". Use when building, fixing, or reviewing any web UI - forms, modals, dropdowns, toasts, data tables, dashboards, navigation, login screens, or accessibility - even if the user does not mention UX quality. Bukan untuk API, database, atau logika server; untuk itu pakai backend-api-quality.
+description: Mencegah dan memperbaiki masalah UI yang sering dikeluhkan pengguna, dari dropdown bawaan browser, form, modal, toast, tabel, navigasi, login/OTP, sampai aksesibilitas. Gunakan setiap kali membuat, mengubah, atau mereview tampilan web (React, Vue, Svelte, Next.js, HTML/CSS), termasuk saat pengguna hanya bilang "buatkan form", "bikin halaman admin", "tambahkan modal", "tombolnya tidak bereaksi", "filter hilang setelah back", atau "rapikan UI". Use when building, fixing, or reviewing any web UI - forms, modals, dropdowns, toasts, data tables, dashboards, navigation, login screens, or accessibility - even if the user does not mention UX quality. Bukan untuk API, database, atau logika server; untuk itu pakai backend-api-quality.
 ---
 
 # Kualitas UI Frontend
 
-UI sering terlihat selesai di demo tetapi mengecewakan saat dipakai: isian hilang, tombol diam, Ctrl+klik rusak. Skill ini berisi 44 masalah semacam itu beserta perbaikannya. Nomor masalah (1-44) tetap sama di semua file, jadi pakai nomor itu saat melapor.
+UI sering terlihat selesai di demo tetapi mengecewakan saat dipakai: isian hilang, tombol diam, Ctrl+klik rusak. Skill ini berisi masalah semacam itu beserta perbaikannya. Nomor masalah tetap sama di semua file, jadi pakai nomor itu saat melapor.
 
 ## Pilih mode kerja
 

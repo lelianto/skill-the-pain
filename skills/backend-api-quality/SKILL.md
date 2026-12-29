@@ -1,11 +1,11 @@
 ---
 name: backend-api-quality
-description: Mencegah dan memperbaiki 49 masalah API dan backend yang sering muncul, termasuk pada kode buatan AI, dari error handling, data ganda, transaksi, hak akses, validasi, secret, rate limit, pagination, retry, webhook, sampai log dan deploy. Gunakan setiap kali membuat, mengubah, atau mereview endpoint, server action, query database, autentikasi, webhook, atau integrasi pihak ketiga di bahasa dan framework apa pun, termasuk saat pengguna hanya bilang "buatkan endpoint", "bikin CRUD", "order kebuat dua kali", "stok minus", atau "siap rilis belum?". Use when building, fixing, or reviewing any API, backend, database write, auth, payment, webhook, or third-party integration, and before a production release, even if the user does not mention security or reliability. Bukan untuk tampilan UI; untuk itu pakai frontend-ui-quality.
+description: Mencegah dan memperbaiki masalah API dan backend yang sering muncul, termasuk pada kode buatan AI, dari error handling, data ganda, transaksi, hak akses, validasi, secret, rate limit, pagination, retry, webhook, sampai log dan deploy. Gunakan setiap kali membuat, mengubah, atau mereview endpoint, server action, query database, autentikasi, webhook, atau integrasi pihak ketiga di bahasa dan framework apa pun, termasuk saat pengguna hanya bilang "buatkan endpoint", "bikin CRUD", "order kebuat dua kali", "stok minus", atau "siap rilis belum?". Use when building, fixing, or reviewing any API, backend, database write, auth, payment, webhook, or third-party integration, and before a production release, even if the user does not mention security or reliability. Bukan untuk tampilan UI; untuk itu pakai frontend-ui-quality.
 ---
 
 # Kualitas API dan Backend
 
-Kode backend sering lolos uji jalur sukses tetapi gagal saat ada dua permintaan bersamaan, pengguna usil, atau layanan luar yang mati. Skill ini berisi 49 masalah semacam itu beserta perbaikannya. Nomor masalah (1-49) tetap sama di semua file, jadi pakai nomor itu saat melapor.
+Kode backend sering lolos uji jalur sukses tetapi gagal saat ada dua permintaan bersamaan, pengguna usil, atau layanan luar yang mati. Skill ini berisi masalah semacam itu beserta perbaikannya. Nomor masalah tetap sama di semua file, jadi pakai nomor itu saat melapor.
 
 ## Pilih mode kerja
 
