@@ -1,4 +1,6 @@
-# myskills
+# skill-the-pain
+
+> Skills that stop AI from shipping sloppy UI and APIs. 93 real-world pain points, each with a fix.
 
 Dua skill untuk agen AI seperti Claude Code, supaya hasil kodenya tidak hanya bagus di demo. Frontend dan backend terpisah, jadi bisa dipasang salah satu atau keduanya.
 
@@ -13,10 +15,10 @@ Butuh Node.js. Jalankan dari folder proyek:
 
 ```bash
 # Frontend saja
-npx skills add lelianto/myskills --skill frontend-ui-quality
+npx skills add lelianto/skill-the-pain --skill frontend-ui-quality
 
 # Backend saja
-npx skills add lelianto/myskills --skill backend-api-quality
+npx skills add lelianto/skill-the-pain --skill backend-api-quality
 ```
 
 Tambahkan `-g` supaya berlaku di semua proyek.
