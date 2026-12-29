@@ -1,77 +1,77 @@
 ---
 name: backend-api-quality
-description: Mencegah dan memperbaiki masalah API dan backend yang sering muncul, termasuk pada kode buatan AI, dari error handling, data ganda, transaksi, hak akses, validasi, secret, rate limit, pagination, retry, webhook, sampai log dan deploy. Gunakan setiap kali membuat, mengubah, atau mereview endpoint, server action, query database, autentikasi, webhook, atau integrasi pihak ketiga di bahasa dan framework apa pun, termasuk saat pengguna hanya bilang "buatkan endpoint", "bikin CRUD", "order kebuat dua kali", "stok minus", atau "siap rilis belum?". Use when building, fixing, or reviewing any API, backend, database write, auth, payment, webhook, or third-party integration, and before a production release, even if the user does not mention security or reliability. Bukan untuk tampilan UI; untuk itu pakai frontend-ui-quality.
+description: Prevents and fixes common API and backend problems, including those in AI-generated code, covering error handling, duplicate data, transactions, access control, validation, secrets, rate limits, pagination, retries, webhooks, logging, and deploys. Use whenever building, changing, fixing, or reviewing any endpoint, server action, database query, auth, payment, webhook, or third-party integration in any language or framework, and before a production release, including when the user only says "build an endpoint", "make a CRUD", "orders are created twice", "stock went negative", or "is this ready to ship?", and even if they never mention security or reliability. Not for visual UI work; use frontend-ui-quality for that.
 ---
 
-# Kualitas API dan Backend
+# API and Backend Quality
 
-Kode backend sering lolos uji jalur sukses tetapi gagal saat ada dua permintaan bersamaan, pengguna usil, atau layanan luar yang mati. Skill ini berisi masalah semacam itu beserta perbaikannya. Nomor masalah tetap sama di semua file, jadi pakai nomor itu saat melapor.
+Backend code often passes the happy path and then fails on two simultaneous requests, a curious user, or a third-party service that is down. This skill collects problems like these, each with a fix. Issue numbers are the same in every file, so use them when reporting.
 
-## Pilih mode kerja
+## Choose a mode
 
-- **Membuat atau mengubah backend:** terapkan aturan yang relevan sejak awal, lalu tulis tes untuk risiko utamanya.
-- **Review atau audit:** baca kode, cocokkan dengan referensi, lalu laporkan memakai format di bagian akhir. Jangan mengubah kode kecuali diminta.
-- **Memperbaiki bug:** cari akar masalahnya, buat tes yang gagal, perbaiki, lalu cek pola yang sama di endpoint lain.
+- **Building or changing a backend:** apply the relevant rules from the start, then write tests for the main risks.
+- **Review or audit:** read the code, compare it with the references, and report using the format at the end. Do not change code unless asked.
+- **Fixing a bug:** find the root cause, write a failing test, fix it, then check other endpoints for the same pattern.
 
-## Langkah
+## Steps
 
-1. Kenali stack, database, cara autentikasi, dan format error yang sudah ada. Ikuti kontrak yang berjalan; mengubah format respons bisa merusak klien lama (40).
-2. Tentukan apa yang dipertaruhkan: data pribadi, uang, stok, atau biaya layanan berbayar.
-3. Baca hanya referensi yang sesuai:
+1. Identify the existing stack, database, authentication method, and error format. Follow the contract already in use; changing the response format can break existing clients (40).
+2. Work out what is at stake: personal data, money, stock, or the cost of paid services.
+3. Read only the references that match the work:
 
-| Sedang mengerjakan | Baca | Nomor |
+| Working on | Read | Issues |
 |---|---|---|
-| Error, kode status, desain endpoint, dokumentasi | [references/error-dan-kontrak.md](references/error-dan-kontrak.md) | 1-5, 38-42 |
-| Order, pembayaran, stok, transaksi, uang, waktu | [references/data-dan-konsistensi.md](references/data-dan-konsistensi.md) | 6-13 |
-| Auth, hak akses, validasi, secret, upload, webhook masuk | [references/keamanan.md](references/keamanan.md) | 14-25 |
-| Rate limit, query, cache, queue, layanan pihak ketiga | [references/performa-dan-integrasi.md](references/performa-dan-integrasi.md) | 26-37 |
-| Log, monitoring, deploy, migrasi, tes | [references/operasional.md](references/operasional.md) | 43-49 |
-| Asal klaim | [references/sumber.md](references/sumber.md) | - |
+| Errors, status codes, endpoint design, documentation | [references/errors-and-contracts.md](references/errors-and-contracts.md) | 1-5, 38-42 |
+| Orders, payments, stock, transactions, money, time | [references/data-and-consistency.md](references/data-and-consistency.md) | 6-13 |
+| Auth, access control, validation, secrets, uploads, incoming webhooks | [references/security.md](references/security.md) | 14-25 |
+| Rate limits, queries, caching, queues, third-party services | [references/performance-and-integrations.md](references/performance-and-integrations.md) | 26-37 |
+| Logs, monitoring, deploys, migrations, tests | [references/operations.md](references/operations.md) | 43-49 |
+| Where a claim comes from | [references/sources.md](references/sources.md) | - |
 
-4. Jalankan tes. Kalau ada yang tidak bisa diuji, katakan apa yang belum diuji.
+4. Run the tests. If something cannot be tested, say what remains untested.
 
-## Urutan prioritas
+## Priorities
 
-| Tahap | Nomor |
+| Stage | Issues |
 |---|---|
-| Sebelum rilis | 5, 14, 15, 16, 18, 19 |
-| Kalau ada uang atau stok | 6, 7, 8, 10, 37 |
-| Sebelum trafik naik | 26, 27, 33, 43 |
-| Setelah itu | Sisanya, sesuai kebutuhan |
+| Before release | 5, 14, 15, 16, 18, 19 |
+| When money or stock is involved | 6, 7, 8, 10, 37 |
+| Before traffic grows | 26, 27, 33, 43 |
+| After that | The rest, as needed |
 
-Sesuaikan dengan ukuran proyek. Outbox (11) dan circuit breaker (36) sering berlebihan untuk MVP kecil: sebutkan sebagai pilihan nanti, jangan langsung dipasang.
+Match the effort to the size of the project. An outbox (11) and circuit breaker (36) are often too much for a small MVP: mention them as later options instead of adding them right away.
 
-## Prinsip untuk kasus yang tidak tercantum
+## Principles for cases not listed
 
-- **Klien tidak bisa dipercaya.** ID, role, harga, dan body bisa diubah siapa saja. Ambil identitas dari sesi dan harga dari database.
-- **Biarkan database menjaga aturan.** Pengecekan di kode kalah oleh dua permintaan bersamaan; constraint dan update atomik tidak.
-- **Anggap setiap permintaan bisa datang dua kali.** Timeout tidak berarti aksinya belum terjadi.
-- **Gagal dengan jelas.** Klien menerima pesan umum dan ID permintaan, log menyimpan detailnya.
+- **The client cannot be trusted.** Anyone can change IDs, roles, prices, and bodies. Take identity from the session and prices from the database.
+- **Let the database enforce the rules.** Checks in code lose to two simultaneous requests; constraints and atomic updates do not.
+- **Assume every request can arrive twice.** A timeout does not mean the action did not happen.
+- **Fail clearly.** The client gets a general message and a request ID; the log keeps the details.
 
-## Tes cepat
+## Quick tests
 
-Jalankan di lingkungan lokal atau pengujian milik proyek, bukan di produksi.
+Run these in the project's local or test environment, not in production.
 
-- [ ] Login sebagai A, buka ID milik B: ditolak (14)
-- [ ] Panggil endpoint admin dengan akun biasa: ditolak (15)
-- [ ] Kirim `role: "admin"` saat update profil: diabaikan atau ditolak (16)
-- [ ] Kirim POST yang sama dua kali bersamaan dengan key yang sama: hanya satu data dibuat (6, 7)
-- [ ] Kirim body kosong, tipe salah, dan teks sangat panjang: 4xx, bukan 500 (18)
-- [ ] Salah password berkali-kali: terkena batas (26)
-- [ ] Minta `limit=1000000`: dibatasi server (27)
-- [ ] Matikan layanan pihak ketiga: gagal dengan cepat dan jelas (33, 36)
-- [ ] Picu error 500: tidak ada stack trace di respons, tetapi ada di log (5, 43)
+- [ ] Sign in as A, open an ID that belongs to B: rejected (14)
+- [ ] Call an admin endpoint with a regular account: rejected (15)
+- [ ] Send `role: "admin"` in a profile update: ignored or rejected (16)
+- [ ] Send the same POST twice at once with the same key: only one record is created (6, 7)
+- [ ] Send an empty body, wrong types, and very long text: 4xx, not 500 (18)
+- [ ] Enter a wrong password repeatedly: the limit applies (26)
+- [ ] Request `limit=1000000`: the server caps it (27)
+- [ ] Turn off the third-party service: requests fail quickly and clearly (33, 36)
+- [ ] Trigger a 500 error: no stack trace in the response, but it is in the log (5, 43)
 
-## Format laporan review
+## Review report format
 
-Urutkan dari risiko terbesar. Laporkan hanya yang benar-benar ditemukan di kode; nomor yang tidak relevan tidak perlu disebut. Bila menemukan secret, tulis lokasinya saja dan jangan salin nilainya.
+Sort by risk, highest first. Report only what you actually found in the code; skip issues that do not apply. If you find a secret, give only its location and never copy its value.
 
 ```markdown
-## Hasil review backend
+## Backend review results
 
-| Prioritas | No. | Lokasi | Skenario gagal | Perbaikan |
+| Priority | No. | Location | Failure scenario | Fix |
 |---|---|---|---|---|
-| Tinggi | 14 | src/orders.ts:31 | Pengguna A bisa membuka order B | Tambahkan filter pemilik di query |
+| High | 14 | src/orders.ts:31 | User A can open B's order | Add an owner filter to the query |
 
-**Belum bisa dipastikan:** hal yang bergantung pada konfigurasi atau infrastruktur.
+**Not confirmed:** anything that depends on configuration or infrastructure.
 ```

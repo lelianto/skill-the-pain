@@ -1,78 +1,78 @@
 ---
 name: frontend-ui-quality
-description: Mencegah dan memperbaiki masalah UI yang sering dikeluhkan pengguna, dari dropdown bawaan browser, form, modal, toast, tabel, navigasi, login/OTP, sampai aksesibilitas. Gunakan setiap kali membuat, mengubah, atau mereview tampilan web (React, Vue, Svelte, Next.js, HTML/CSS), termasuk saat pengguna hanya bilang "buatkan form", "bikin halaman admin", "tambahkan modal", "tombolnya tidak bereaksi", "filter hilang setelah back", atau "rapikan UI". Use when building, fixing, or reviewing any web UI - forms, modals, dropdowns, toasts, data tables, dashboards, navigation, login screens, or accessibility - even if the user does not mention UX quality. Bukan untuk API, database, atau logika server; untuk itu pakai backend-api-quality.
+description: Prevents and fixes the UI problems users complain about most, covering native browser controls, forms, modals, toasts, data tables, navigation, login and OTP, layout shift, mobile, and accessibility. Use whenever building, changing, fixing, or reviewing any web UI (React, Vue, Svelte, Next.js, plain HTML/CSS), including when the user only says "build a form", "make an admin page", "add a modal", "the button does nothing", "filters disappear when I go back", or "clean up the UI", and even if they never mention UX quality. Not for APIs, databases, or server logic; use backend-api-quality for those.
 ---
 
-# Kualitas UI Frontend
+# Frontend UI Quality
 
-UI sering terlihat selesai di demo tetapi mengecewakan saat dipakai: isian hilang, tombol diam, Ctrl+klik rusak. Skill ini berisi masalah semacam itu beserta perbaikannya. Nomor masalah tetap sama di semua file, jadi pakai nomor itu saat melapor.
+A UI often looks finished in a demo and then lets people down in use: input disappears, buttons stay silent, Ctrl+click breaks. This skill collects problems like these, each with a fix. Issue numbers are the same in every file, so use them when reporting.
 
-## Pilih mode kerja
+## Choose a mode
 
-- **Membuat atau mengubah UI:** terapkan aturan yang relevan sejak awal, lalu jalankan tes cepat di bawah pada bagian yang disentuh.
-- **Review atau audit:** baca kode, cocokkan dengan referensi, lalu laporkan memakai format di bagian akhir. Jangan mengubah kode kecuali diminta.
-- **Memperbaiki keluhan:** cari akar masalahnya, perbaiki, lalu cek apakah pola yang sama ada di komponen lain.
+- **Building or changing UI:** apply the relevant rules from the start, then run the quick tests below on the parts you touched.
+- **Review or audit:** read the code, compare it with the references, and report using the format at the end. Do not change code unless asked.
+- **Fixing a complaint:** find the root cause, fix it, then check whether other components share the same pattern.
 
-## Langkah
+## Steps
 
-1. Kenali stack, komponen dasar, dan gaya yang sudah ada. Pakai ulang komponen dan library proyek; menambah library baru untuk satu dropdown biasanya tidak sepadan.
-2. Baca hanya referensi yang sesuai dengan bagian yang dikerjakan:
+1. Identify the existing stack, base components, and styles. Reuse the project's components and libraries; adding a new library for one dropdown is rarely worth it.
+2. Read only the references that match the work:
 
-| Sedang mengerjakan | Baca | Nomor |
+| Working on | Read | Issues |
 |---|---|---|
-| Dropdown, date picker, dialog bawaan, form, login, OTP | [references/komponen-dan-form.md](references/komponen-dan-form.md) | 1-11, 39-41 |
-| Tombol, loading, modal, toast | [references/feedback-dan-overlay.md](references/feedback-dan-overlay.md) | 12-14, 18-26 |
-| Tabel, filter, dashboard, link, routing | [references/data-dan-navigasi.md](references/data-dan-navigasi.md) | 27-38 |
-| Layout, mobile, kontras, label | [references/layout-dan-aksesibilitas.md](references/layout-dan-aksesibilitas.md) | 15-17, 42-44 |
-| Asal klaim atau angka | [references/sumber.md](references/sumber.md) | - |
+| Dropdowns, date pickers, native dialogs, forms, login, OTP | [references/components-and-forms.md](references/components-and-forms.md) | 1-11, 39-41 |
+| Buttons, loading, modals, toasts | [references/feedback-and-overlays.md](references/feedback-and-overlays.md) | 12-14, 18-26 |
+| Tables, filters, dashboards, links, routing | [references/data-and-navigation.md](references/data-and-navigation.md) | 27-38 |
+| Layout, mobile, contrast, labels | [references/layout-and-accessibility.md](references/layout-and-accessibility.md) | 15-17, 42-44 |
+| Where a claim or number comes from | [references/sources.md](references/sources.md) | - |
 
-3. Perbaiki di komponen dasar bila masalahnya berulang, bukan di tiap halaman.
-4. Uji di browser bila tersedia. Kalau tidak bisa, katakan apa yang belum diuji.
+3. When a problem repeats, fix it in the base component rather than on each page.
+4. Test in a browser when one is available. If not, say what remains untested.
 
-## Dahulukan ini
+## Check these first
 
-Tujuh masalah ini membuat pengguna kehilangan pekerjaan atau buntu, jadi periksa lebih dulu:
+These issues make people lose work or get stuck:
 
-| No. | Masalah | Yang diharapkan |
+| No. | Problem | Expected behavior |
 |---|---|---|
-| 12 | Klik tombol, tidak ada reaksi | Loading terlihat, kirim ganda dicegah, hasil ditampilkan |
-| 6 | Tombol disabled tanpa alasan | Tombol aktif lalu menunjukkan isian yang kurang, atau syaratnya tertulis |
-| 7 | Error baru muncul setelah submit | Validasi setelah satu kolom selesai diisi |
-| 18 | Klik di luar modal menghapus isian | Modal berisi input tidak tertutup begitu saja |
-| 27 | Filter hilang setelah kembali | Filter, urutan, dan halaman ada di URL |
-| 34 | Ctrl+klik tidak membuka tab baru | Navigasi memakai `<a href>` |
-| 39 | OTP tidak bisa di-paste | Satu input dengan `autocomplete="one-time-code"` |
+| 12 | Clicking a button does nothing visible | Loading is visible, double submission is prevented, the result is shown |
+| 6 | Button disabled without a reason | Button stays active and points out missing fields, or the requirement is written down |
+| 7 | Errors appear only after submit | Each field is validated once the user finishes it |
+| 18 | Clicking outside a modal erases input | A modal with input does not simply close |
+| 27 | Filters disappear after going back | Filters, sorting, and page are in the URL |
+| 34 | Ctrl+click does not open a new tab | Navigation uses `<a href>` |
+| 39 | OTP cannot be pasted | One input with `autocomplete="one-time-code"` |
 
-## Prinsip untuk kasus yang tidak tercantum
+## Principles for cases not listed
 
-- **Jangan hilangkan pekerjaan pengguna.** Isian, filter, posisi scroll, dan langkah aktif harus bertahan (18, 19, 27, 35, 36).
-- **Jangan rusak perilaku browser.** Back, tab baru, paste, pencarian, dan password manager harus tetap jalan (20, 34, 38, 39, 40).
-- **Jangan diam.** Setiap aksi punya tanda sedang diproses, berhasil, atau gagal (12, 24, 29).
+- **Do not lose the user's work.** Input, filters, scroll position, and the current step should survive (18, 19, 27, 35, 36).
+- **Do not break the browser.** Back, new tabs, paste, find, and password managers should keep working (20, 34, 38, 39, 40).
+- **Do not stay silent.** Every action shows that it is in progress, succeeded, or failed (12, 24, 29).
 
-Komponen bawaan browser tidak selalu salah. `<select>` bawaan sering lebih nyaman di HP, dan komponen custom yang tidak mendukung keyboard lebih buruk daripada bawaan. Ganti hanya jika penggantinya setara secara aksesibilitas.
+Native controls are not always wrong. A native `<select>` is often nicer on a phone, and a custom component without keyboard support is worse than the native one. Replace a control only when the replacement is equally accessible.
 
-## Tes cepat
+## Quick tests
 
-- [ ] Klik tombol simpan dua kali dengan cepat: hanya satu permintaan terkirim (12)
-- [ ] Putuskan jaringan lalu simpan: error jelas dan isian tetap ada (12, 25)
-- [ ] Isi modal, klik di luar, lalu seleksi teks sampai kursor keluar modal: isian tetap ada (18, 19)
-- [ ] Pasang filter, buka detail, tekan Back: filter dan posisi scroll kembali (27, 35)
-- [ ] Ctrl+klik setiap link dan baris tabel yang membuka halaman: tab baru terbuka (34)
-- [ ] Jalankan alur utama hanya dengan keyboard: fokus terlihat dan tidak ada yang terlewat (1, 13)
-- [ ] Coba data kosong, teks sangat panjang, dan jaringan lambat (14)
-- [ ] Buka di lebar 375 px: tidak ada scroll horizontal pada halaman (17)
-- [ ] Paste OTP dan isi login lewat password manager (39, 40)
+- [ ] Click save twice quickly: only one request is sent (12)
+- [ ] Go offline and save: the error is clear and the input is still there (12, 25)
+- [ ] Fill in a modal, click outside, then select text until the cursor leaves the modal: the input is still there (18, 19)
+- [ ] Set filters, open a detail page, press Back: filters and scroll position return (27, 35)
+- [ ] Ctrl+click every link and table row that opens a page: a new tab opens (34)
+- [ ] Complete the main flow with only a keyboard: focus is visible and nothing is skipped (1, 13)
+- [ ] Try empty data, very long text, and a slow network (14)
+- [ ] Open at 375 px wide: the page has no horizontal scroll (17)
+- [ ] Paste an OTP and fill in the login form with a password manager (39, 40)
 
-## Format laporan review
+## Review report format
 
-Urutkan dari dampak terbesar. Laporkan hanya yang benar-benar ditemukan di kode; nomor yang tidak relevan tidak perlu disebut.
+Sort by impact, highest first. Report only what you actually found in the code; skip issues that do not apply.
 
 ```markdown
-## Hasil review UI
+## UI review results
 
-| Prioritas | No. | Lokasi | Dampak ke pengguna | Perbaikan |
+| Priority | No. | Location | User impact | Fix |
 |---|---|---|---|---|
-| Tinggi | 18 | src/EditModal.tsx:42 | Isian hilang saat klik di luar | Cegah tutup jika form berubah |
+| High | 18 | src/EditModal.tsx:42 | Input is lost when clicking outside | Block closing while the form has changes |
 
-**Belum bisa dipastikan:** hal yang perlu diuji di browser atau HP.
+**Not confirmed:** anything that needs testing in a browser or on a phone.
 ```
