@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Firings - Northlight Studio</title>
+<link rel="stylesheet" href="../skills/ui-foundation/assets/tokens.css" />
+<link rel="stylesheet" href="../skills/ui-foundation/assets/components.css" />
+<link rel="stylesheet" href="../skills/ui-motion/assets/motion.css" />
+<style>
+  /* Direction: a pottery studio. Porcelain neutrals, celadon glaze as the only accent */
+  :root {
+    --bg: light-dark(#f3f6f5, #101514);
+    --surface: light-dark(#ffffff, #182020);
+    --subtle: light-dark(#e6ecea, #232d2c);
+    --raised: light-dark(#ffffff, #2e3a38);
+    --ink: light-dark(#14211f, #ebf2f0);
+    --muted: light-dark(#50615d, #9db0ab);
+    --line: light-dark(#dbe3e0, #293433);
+    --line-control: light-dark(#7a8b87, #677a75);
+    --accent: light-dark(#1b6355, #8fd3c1);
+    --on-accent: light-dark(#ffffff, #08241e);
+    --font-text: "Avenir Next", "Segoe UI Variable Text", "Segoe UI", ui-sans-serif, sans-serif;
+    --font-display: "Avenir Next", "Segoe UI Variable Display", "Segoe UI", ui-sans-serif, sans-serif;
+  }
+  .page { display: grid; gap: var(--s8); max-width: 72rem; margin: 0 auto; padding: var(--s6) var(--s6) var(--s16); }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); }
+  .brand { display: flex; align-items: center; gap: var(--s2); font-weight: 600; white-space: nowrap; }
+  .brand svg { flex: none; width: 1.5rem; height: 1.5rem; color: var(--accent); }
+  .actions { display: flex; gap: var(--s2); }
+
+  .now { display: grid; grid-template-columns: minmax(15rem, 1fr) 2.4fr; gap: var(--s8); align-items: end; }
+  .now h1 { color: var(--muted); font-size: var(--text-md); font-weight: 500; letter-spacing: 0; }
+  .temp { margin: var(--s2) 0 var(--s3); font: 600 clamp(3.5rem, 2.4rem + 4.5vw, 6rem)/0.95 var(--font-display); letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+  .now p { color: var(--muted); }
+  .curve { width: 100%; height: auto; overflow: visible; }
+  .curve text { fill: var(--muted); font-size: 12px; }
+  .curve .grid { stroke: var(--line); }
+  .curve .plan { fill: none; stroke: var(--line-control); stroke-dasharray: 3 5; }
+  .curve .real { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+  .curve .dot { fill: var(--accent); stroke: var(--bg); stroke-width: 4; }
+
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); padding: var(--s4); border-bottom: 1px solid var(--line); }
+  .ui-table a { color: inherit; font-weight: 550; text-decoration-color: var(--line-control); text-underline-offset: 3px; }
+  .ui-table td:last-child { width: 1%; }
+  .form { display: grid; gap: var(--s4); margin-top: var(--s4); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); }
+  @media (max-width: 44rem) {
+    .page { padding: var(--s4) var(--s4) var(--s12); }
+    .now { grid-template-columns: 1fr; gap: var(--s6); }
+    .curve text { font-size: 22px; }
+    .opt, #theme { display: none; } /* the page still follows the system theme */
+    .ui-table :is(th, td) { padding-inline: var(--s3); }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <span class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8M9 3c0 3-4 4.500-4 9.500C5 17 8 21 12 21s7-4 7-8.500C19 7.500 15 6 15 3" /><path d="M5.500 11h13" /></svg>
+      Northlight Studio
+    </span>
+    <div class="actions">
+      <button class="ui-btn m-press" id="theme" type="button"><span>Dark mode</span></button>
+      <button class="ui-btn m-press" data-variant="primary" id="new" type="button"><span>Schedule firing</span></button>
+    </div>
+  </header>
+
+  <main style="display: contents">
+    <section class="now" aria-labelledby="now-title">
+      <div>
+        <h1 id="now-title">Kiln 2 is firing now</h1>
+        <div class="temp">1,084°</div>
+        <p>On schedule. Reaches 1,240° at about 16:40, then holds for 45 minutes.</p>
+      </div>
+      <svg class="curve" viewBox="0 0 720 230" role="img" aria-label="Temperature climbed from 20 to 1,084 degrees since 07:00 and follows the plan">
+        <path class="grid" d="M0 40H720M0 110H720M0 180H720" />
+        <text x="0" y="32">1,200°</text><text x="0" y="102">600°</text><text x="0" y="172">0°</text>
+        <path class="plan" d="M60 178C160 160 200 128 280 112C360 100 430 82 500 54C540 38 560 35 580 35H620C650 60 680 95 716 128" />
+        <path class="real m-draw" pathLength="1" d="M60 178C160 160 200 128 280 112C360 100 430 82 500 54" />
+        <circle class="dot" cx="500" cy="54" r="8" />
+        <text x="60" y="215">07:00</text><text x="280" y="215">11:00</text><text x="478" y="215">Now</text><text x="665" y="215">18:00</text>
+      </svg>
+    </section>
+
+    <section class="ui-panel" aria-labelledby="list-title">
+      <div class="bar">
+        <h2 id="list-title">Firings</h2>
+        <fieldset class="ui-segmented m-thumb" id="filter" style="--count: 3">
+          <label><input type="radio" name="f" value="all" checked />All</label>
+          <label><input type="radio" name="f" value="Planned" />Planned</label>
+          <label><input type="radio" name="f" value="Done" />Done</label>
+          <legend class="sr-only">Show firings</legend>
+        </fieldset>
+      </div>
+      <div class="ui-table-wrap">
+        <table class="ui-table">
+          <thead><tr><th>Load</th><th class="opt">Kiln</th><th class="opt">Starts</th><th class="num">Peak</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="ui-menu m-pop" id="menu" popover>
+  <button type="button" data-act="Duplicated">Duplicate</button>
+  <hr />
+  <button type="button" data-act="Removed" data-danger>Remove</button>
+</div>
+
+<dialog class="ui-dialog m-dialog" id="dialog" aria-labelledby="dialog-title">
+  <h2 id="dialog-title">Schedule a firing</h2>
+  <form class="form" id="form" novalidate>
+    <div class="ui-field">
+      <label for="load">Load</label>
+      <input class="ui-input" id="load" name="load" autocomplete="off" aria-describedby="load-note" />
+      <p class="ui-hint" id="load-note">What goes in, for example "Tenmoku bowls".</p>
+    </div>
+    <div class="pair">
+      <div class="ui-field">
+        <label for="kiln">Kiln</label>
+        <select class="ui-input" id="kiln" name="kiln"><option>Kiln 1</option><option>Kiln 2</option></select>
+      </div>
+      <div class="ui-field">
+        <label for="peak">Peak temperature</label>
+        <input class="ui-input" id="peak" name="peak" inputmode="numeric" value="1240" />
+      </div>
+    </div>
+    <div class="ui-dialog-actions">
+      <button class="ui-btn m-press" type="button" id="cancel"><span>Cancel</span></button>
+      <button class="ui-btn m-press" type="submit" data-variant="primary" id="save"><span>Schedule firing</span></button>
+    </div>
+  </form>
+</dialog>
+
+<div class="ui-toasts" id="toasts" role="status"></div>
+
+<script type="module">
+  import { leave, glide, swapText } from "../skills/ui-motion/assets/motion.js";
+  const $ = (id) => document.getElementById(id);
+  const tone = { Firing: "accent", Planned: "", Done: "success", Cracked: "danger" };
+  const data = [
+    ["Celadon tea bowls", "Kiln 2", "Today, 07:00", "1,240°", "Firing"],
+    ["Bisque, evening class", "Kiln 1", "Today, 18:00", "1,000°", "Planned"],
+    ["Ash glaze test tiles", "Kiln 1", "Tomorrow, 08:30", "1,280°", "Planned"],
+    ["Stoneware dinner plates", "Kiln 2", "Mon, 07:15", "1,260°", "Done"],
+    ["Large moon jar", "Kiln 2", "Sat, 06:00", "1,220°", "Cracked"],
+  ];
+  const rows = $("rows");
+  let current;
+
+  function addRow([load, kiln, start, peak, status], first) {
+    const tr = document.createElement("tr");
+    tr.dataset.status = status;
+    tr.innerHTML = `<td><a href="#"></a></td><td class="opt"></td><td class="opt"></td><td class="num"></td><td><span class="ui-badge"></span></td>
+      <td><button class="ui-btn m-press" data-icon-only data-size="sm" type="button" popovertarget="menu"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.750"/><circle cx="12" cy="12" r="1.750"/><circle cx="19" cy="12" r="1.750"/></svg></button></td>`;
+    tr.querySelector("a").textContent = load;
+    tr.children[1].textContent = kiln;
+    tr.children[2].textContent = start;
+    tr.children[3].textContent = peak;
+    const badge = tr.querySelector(".ui-badge");
+    badge.textContent = status;
+    badge.dataset.tone = tone[status];
+    const more = tr.querySelector("button");
+    more.ariaLabel = `Actions for ${load}`;
+    more.addEventListener("click", () => (current = tr));
+    first ? rows.prepend(tr) : rows.append(tr);
+  }
+  data.forEach((d) => addRow(d));
+
+  const applyFilter = () => {
+    const value = document.querySelector("#filter :checked").value;
+    for (const tr of rows.children) tr.hidden = value !== "all" && tr.dataset.status !== value;
+  };
+  $("filter").addEventListener("change", () => glide(rows, applyFilter));
+
+  function toast(text, undo) {
+    const el = document.createElement("div");
+    el.className = "ui-toast m-item";
+    el.innerHTML = `<span></span><button class="ui-btn m-press" data-size="sm" type="button"><span></span></button>`;
+    el.firstChild.textContent = text;
+    el.querySelector("button span").textContent = undo ? "Undo" : "Dismiss";
+    el.querySelector("button").onclick = () => { undo?.(); leave(el); };
+    $("toasts").append(el);
+    let timer = setTimeout(() => leave(el), 6000);
+    el.onpointerenter = () => clearTimeout(timer);
+    el.onpointerleave = () => (timer = setTimeout(() => leave(el), 3000));
+  }
+
+  $("menu").addEventListener("click", (e) => {
+    const act = e.target.closest("[data-act]")?.dataset.act;
+    if (!act || !current) return;
+    $("menu").hidePopover();
+    const row = current, next = row.nextSibling, name = row.querySelector("a").textContent;
+    if (act === "Removed") {
+      glide(rows, () => row.remove());
+      toast(`Removed ${name}`, () => glide(rows, () => rows.insertBefore(row, next)));
+    } else {
+      glide(rows, () => addRow([`${name} (copy)`, "Kiln 1", "Not set", "1,240°", "Planned"], true));
+      toast(`Duplicated ${name}`);
+    }
+  });
+
+  $("new").onclick = () => $("dialog").showModal();
+  $("cancel").onclick = () => $("dialog").close();
+  $("load").oninput = () => { if ($("load").value.trim()) note(); };
+  function note(error) {
+    $("load-note").className = error ? "ui-error" : "ui-hint";
+    $("load-note").textContent = error ?? 'What goes in, for example "Tenmoku bowls".';
+    error ? $("load").setAttribute("aria-invalid", "true") : $("load").removeAttribute("aria-invalid");
+  }
+  $("form").onsubmit = async (e) => {
+    e.preventDefault();
+    if ($("save").ariaBusy === "true") return;
+    const load = $("load").value.trim();
+    if (!load) { note("Enter what goes into the kiln."); $("load").focus(); return; }
+    $("save").ariaBusy = "true";
+    await new Promise((r) => setTimeout(r, 700)); // stands in for the request
+    $("save").ariaBusy = "false";
+    $("dialog").close();
+    glide(rows, () => { addRow([load, $("kiln").value, "Not set", `${Number($("peak").value).toLocaleString("en")}°`, "Planned"], true); applyFilter(); });
+    e.target.reset();
+    toast(`Scheduled ${load}`);
+  };
+
+  $("theme").onclick = () => {
+    const root = document.documentElement;
+    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    swapText($("theme").firstElementChild, dark ? "Dark mode" : "Light mode");
+  };
+</script>
+</body>
+</html>

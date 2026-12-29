@@ -1,0 +1,95 @@
+/*
+ * Design tokens. Copy into the project and import before any other CSS.
+ * Change the values here, never in components.
+ * Dark mode follows the system. Force one with <html data-theme="light"> or "dark".
+ */
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces, from back to front */
+  --bg: light-dark(#f6f7f8, #121315);
+  --surface: light-dark(#ffffff, #1a1c1f);
+  --subtle: light-dark(#eceef0, #25282c);
+  --raised: light-dark(#ffffff, #2f3338); /* menus, toasts, thumbs: lighter than what is below */
+
+  /* Text */
+  --ink: light-dark(#1a1d21, #f0f2f4);
+  --muted: light-dark(#59616b, #a2abb6);
+
+  /* Lines: --line separates, --line-control outlines things people click or type in */
+  --line: light-dark(#e1e4e8, #2c3035);
+  --line-control: light-dark(#848d98, #6d7783);
+
+  /* The one accent. Replace with the brand color, then run the contrast check */
+  --accent: light-dark(#2457d6, #9db8ff);
+  --on-accent: light-dark(#ffffff, #0c1838);
+
+  /* Status colors: meaning only, never decoration */
+  --danger: light-dark(#b3261e, #ffa198);
+  --on-danger: light-dark(#ffffff, #3a0905);
+  --success: light-dark(#17693f, #74d49f);
+  --warning: light-dark(#815100, #f0bf60);
+
+  /* Type. Six sizes are enough for a whole product */
+  --font-text: ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-text);
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+  --text-2xl: clamp(2.25rem, 1.6rem + 2.8vw, 3.75rem);
+
+  /* Space, in 4px steps */
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s6: 1.5rem;
+  --s8: 2rem;
+  --s12: 3rem;
+  --s16: 4rem;
+  --s24: 6rem;
+
+  /* Radius: small things get small corners. Inner radius = outer radius - padding */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --r-full: 999px;
+
+  /* Depth: only for things that float above the page */
+  --shadow-raised: 0 1px 2px light-dark(rgb(20 28 40 / 0.08), rgb(0 0 0 / 0.4));
+  --shadow-float:
+    0 0 0 1px light-dark(rgb(20 28 40 / 0.06), rgb(255 255 255 / 0.08)),
+    0 4px 10px -4px light-dark(rgb(20 28 40 / 0.1), rgb(0 0 0 / 0.5)),
+    0 20px 44px -12px light-dark(rgb(20 28 40 / 0.22), rgb(0 0 0 / 0.7));
+
+  --control-h: 2.5rem;
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+/* Base */
+html { scrollbar-gutter: stable; } /* no sideways jump when a dialog locks scrolling */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: var(--text-md);
+  line-height: 1.55;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 600; text-wrap: balance; }
+h1 { font-size: var(--text-xl); line-height: 1.15; letter-spacing: -0.02em; }
+h2 { font-size: var(--text-lg); line-height: 1.3; letter-spacing: -0.01em; }
+h3 { font-size: var(--text-md); line-height: 1.4; }
+p { margin: 0; max-width: 68ch; text-wrap: pretty; }
+button, input, select, textarea { font: inherit; color: inherit; }
+img, svg, video { display: block; max-width: 100%; }
+img, video { height: auto; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+::selection { background: color-mix(in srgb, var(--accent) 25%, transparent); }

@@ -1,0 +1,108 @@
+/*
+ * Motion tokens and recipes. No library needed.
+ * Every recipe reads the tokens, so reduced motion is handled in one place:
+ * things stop travelling and scaling, short fades stay.
+ */
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1); /* arriving, answering a click */
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);      /* leaving for good */
+  --ease-move: cubic-bezier(0.65, 0, 0.35, 1); /* travelling from one place to another */
+
+  --t-press: 100ms;
+  --t-fast: 160ms;   /* color, tooltip, exit */
+  --t-base: 220ms;   /* menu, toast, dialog */
+  --t-travel: 320ms; /* thumb, accordion, list reorder */
+
+  --shift: 6px;      /* how far things drift in */
+  --press: 0.97;     /* scale while pressed */
+  --pop: 0.97;       /* scale a floating layer starts from */
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-travel: 1ms; --shift: 0px; --press: 1; --pop: 1; }
+}
+
+/* 1. Press: every button answers the finger ---------------------------- */
+.m-press { transition: scale var(--t-press) var(--ease-out), background-color 140ms ease, border-color 140ms ease, color 140ms ease; }
+.m-press:active:not(:disabled, [aria-busy="true"]) { scale: var(--press); }
+
+/* 2. Enter: once, on first load. Set --i on siblings to stagger --------- */
+.m-enter {
+  animation: m-enter 420ms var(--ease-out) backwards;
+  animation-delay: calc(min(var(--i, 0), 6) * 40ms);
+}
+@keyframes m-enter { from { opacity: 0; translate: 0 calc(var(--shift) * 1.5); } }
+
+/* 3. Floating layers: menu and popover grow from their trigger ---------- */
+.m-pop {
+  opacity: 0;
+  scale: var(--pop);
+  translate: 0 calc(var(--shift) * -0.66);
+  transform-origin: var(--origin, top right);
+  transition:
+    opacity var(--t-fast) ease,
+    scale var(--t-fast) var(--ease-out),
+    translate var(--t-fast) var(--ease-out),
+    overlay var(--t-fast) allow-discrete,
+    display var(--t-fast) allow-discrete;
+}
+.m-pop:popover-open { opacity: 1; scale: 1; translate: 0 0; transition-duration: var(--t-base); }
+@starting-style {
+  .m-pop:popover-open { opacity: 0; scale: var(--pop); translate: 0 calc(var(--shift) * -0.66); }
+}
+
+/* 4. Dialog: rises a little, backdrop fades. Closing is faster ---------- */
+.m-dialog, .m-dialog::backdrop {
+  opacity: 0;
+  transition:
+    opacity var(--t-fast) ease,
+    scale var(--t-fast) var(--ease-out),
+    translate var(--t-fast) var(--ease-out),
+    overlay var(--t-fast) allow-discrete,
+    display var(--t-fast) allow-discrete;
+}
+.m-dialog { scale: var(--pop); translate: 0 var(--shift); }
+.m-dialog[open], .m-dialog[open]::backdrop { opacity: 1; transition-duration: 260ms; }
+.m-dialog[open] { scale: 1; translate: 0 0; }
+@starting-style {
+  .m-dialog[open], .m-dialog[open]::backdrop { opacity: 0; }
+  .m-dialog[open] { scale: var(--pop); translate: 0 var(--shift); }
+}
+
+/* 5. Item that is added or removed: toast, list row, chip. Remove with leave() */
+.m-item { transition: opacity var(--t-fast) ease, translate var(--t-base) var(--ease-out); }
+@starting-style { .m-item { opacity: 0; translate: 0 var(--shift); } }
+.m-item[data-leaving] {
+  opacity: 0;
+  translate: 0 var(--shift);
+  pointer-events: none;
+  transition-duration: var(--t-fast);
+  transition-timing-function: var(--ease-in);
+}
+
+/* 6. Accordion: <div class="m-fold" data-open><div>content</div></div> --- */
+.m-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows var(--t-travel) var(--ease-out), visibility var(--t-travel);
+}
+.m-fold > * { min-height: 0; overflow: hidden; }
+.m-fold[data-open] { grid-template-rows: 1fr; visibility: visible; }
+.m-chevron { transition: rotate var(--t-travel) var(--ease-out); }
+[aria-expanded="true"] > .m-chevron { rotate: 180deg; }
+
+/* 7. Travelling thumb: tabs and segmented control ----------------------- */
+.m-thumb::before { transition: transform var(--t-travel) var(--ease-out); }
+
+/* 8. Skeleton: a calm pulse. Content then fades in over the same space --- */
+.m-pulse { animation: m-pulse 1.6s ease-in-out infinite alternate; }
+@keyframes m-pulse { to { opacity: 0.5; } }
+
+/* 9. Draw a line once: chart, check mark. Put pathLength="1" on the path - */
+.m-draw { stroke-dasharray: 1; animation: m-draw 900ms var(--ease-move) backwards; }
+@keyframes m-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .m-enter { animation-delay: 0ms; }
+  .m-pulse, .m-draw { animation: none; }
+}

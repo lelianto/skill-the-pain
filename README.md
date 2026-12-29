@@ -2,23 +2,31 @@
 
 > Skills that stop AI from shipping sloppy UI and APIs. Real-world pain points, each with a fix.
 
-Two skills for AI agents such as Claude Code, so the code they write holds up beyond the demo. Frontend and backend are separate: install one or both.
+Skills for AI coding agents such as Claude Code, written so that smaller, cheaper models can follow them too: ready-to-copy files, exact values, and scripts that check the result instead of advice to "make it beautiful". Install one or all.
 
-| Skill | Covers | Examples of what it prevents |
+![Demo page: a pottery studio's kiln dashboard in light mode](demo/preview-light.png)
+
+The [demo page](demo/index.html) uses only the files from these skills: plain HTML, CSS, and JavaScript, with no framework or animation library. Clone the repo and serve it locally to try the motion.
+
+| Skill | Use it for | What it brings |
 |---|---|---|
-| [frontend-ui-quality](skills/frontend-ui-quality/SKILL.md) | UI problems | Lost modal input, silent buttons, filters gone after Back, OTP fields that block paste |
-| [backend-api-quality](skills/backend-api-quality/SKILL.md) | API and backend problems | Duplicate orders, exposed user data, negative stock, third-party calls without a timeout |
+| [ui-foundation](skills/ui-foundation/SKILL.md) | A polished, distinctive look | Tokens with dark mode, base components, five visual directions |
+| [ui-motion](skills/ui-motion/SKILL.md) | Movement that feels right | Motion CSS and small helpers, timing rules, reduced motion |
+| [ui-page-layout](skills/ui-page-layout/SKILL.md) | Arranging a whole page | Blueprints for landing, dashboard, list, detail, settings, sign-in, checkout, pricing, and AI chat |
+| [ui-polish-check](skills/ui-polish-check/SKILL.md) | Checking before calling it done | A source scanner, a page checker, and a visual review |
+| [frontend-ui-quality](skills/frontend-ui-quality/SKILL.md) | UI that does not frustrate people | Fixes for lost modal input, silent buttons, filters gone after Back, and more |
+| [backend-api-quality](skills/backend-api-quality/SKILL.md) | APIs that hold up in production | Fixes for duplicate orders, exposed user data, negative stock, and more |
 
 ## Installation
 
 Requires Node.js. Run from your project folder:
 
 ```bash
-# Frontend only
-npx skills add lelianto/skill-the-pain --skill frontend-ui-quality
+# Choose from a list
+npx skills add lelianto/skill-the-pain
 
-# Backend only
-npx skills add lelianto/skill-the-pain --skill backend-api-quality
+# Or install one directly
+npx skills add lelianto/skill-the-pain --skill ui-foundation
 ```
 
 Add `-g` to make a skill available in all your projects.
@@ -27,18 +35,21 @@ Add `-g` to make a skill available in all your projects.
 
 ## Usage
 
-The agent picks up a skill on its own when the task matches. You can also ask for it directly:
+The agent picks up a skill on its own when the task matches. Smaller models do better when you name the skills and the order:
+
+```text
+Build a landing page for my bakery. Use ui-foundation, then ui-page-layout,
+then ui-motion. Finish with ui-polish-check and fix what it finds.
+```
 
 ```text
 Review this checkout page with frontend-ui-quality
 Use backend-api-quality to check whether the orders API is ready to release
 ```
 
-Each skill works in two ways: applying the rules while writing code, or reviewing existing code and reporting findings by priority.
-
 ## Problems covered
 
-The numbers match the ones used in the skills and in review reports. Each topic links to the fixes.
+`frontend-ui-quality` and `backend-api-quality` cover these. The numbers match the ones used in the skills and in review reports. Each topic links to the fixes.
 
 ### Frontend
 
@@ -225,33 +236,28 @@ The numbers match the ones used in the skills and in review reports. Each topic 
 ## Structure
 
 ```text
+demo/                      Example page built with the skills
 skills/
-├── frontend-ui-quality/
-│   ├── SKILL.md                            Workflow, priorities, quick tests
-│   └── references/
-│       ├── components-and-forms.md         Native controls, forms, login
-│       ├── feedback-and-overlays.md        States, modals, toasts
-│       ├── data-and-navigation.md          Tables, filters, navigation
-│       ├── layout-and-accessibility.md     Layout, mobile, readability
-│       └── sources.md
-└── backend-api-quality/
-    ├── SKILL.md                            Workflow, priorities, quick tests
-    └── references/
-        ├── errors-and-contracts.md         Errors, design, documentation
-        ├── data-and-consistency.md         Duplicates, transactions, money
-        ├── security.md                     Access, validation, secrets
-        ├── performance-and-integrations.md Load, caching, third parties
-        ├── operations.md                   Logs, deploys, migrations, tests
-        └── sources.md
+├── ui-foundation/         assets: tokens.css, components.css
+├── ui-motion/             assets: motion.css, motion.js
+├── ui-page-layout/        references: page blueprints
+├── ui-polish-check/       scripts: check-ui.mjs, check-page.js
+├── frontend-ui-quality/   references by topic, with sources
+└── backend-api-quality/   references by topic, with sources
 ```
 
-The agent reads `SKILL.md` first, then opens only the references it needs. Every issue has a permanent number so it is easy to refer to; new issues get the next number.
+The agent reads a skill's `SKILL.md` first, then opens only the files it needs. Each skill works on its own. In the two quality skills, every issue has a permanent number so it is easy to refer to; new issues get the next number.
 
 ## Limitations
 
-- Sources were read as search result excerpts, not full articles. Some rules come from general knowledge and are marked in `sources.md`.
+- For the two quality skills, sources were read as search result excerpts, not full articles. Some rules come from general knowledge and are marked in `sources.md`.
 - Code examples use React, TypeScript, and PostgreSQL. Adapt them to your stack.
+- The UI files target current browsers. In older ones, layers appear without movement and menus may not sit next to their button.
 - These skills support a review. They do not replace a security audit or testing with real users.
+
+## Credits
+
+The motion ranges and component advice in the UI skills were informed by the free, MIT-licensed components of [affectUI](https://github.com/flohoeller/affectui) by Florian Höller. No affectUI source code is included here.
 
 ## License
 
