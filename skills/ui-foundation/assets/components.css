@@ -152,6 +152,10 @@ select.ui-input {
 /* Panel: a surface for one group of content. Do not nest panels */
 .ui-panel { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
 
+/* Band: one full-width section in the dark palette, for contrast on public pages.
+   Tokens flip by themselves because they use light-dark() */
+.ui-band { color-scheme: dark; background: var(--surface); color: var(--ink); }
+
 /* Table -------------------------------------------------------------- */
 .ui-table-wrap { overflow-x: auto; }
 .ui-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }

@@ -15,8 +15,9 @@ A UI looks expensive when few decisions are repeated consistently, not when many
 4. **Copy the files** into the project and import them in this order:
    - [assets/tokens.css](assets/tokens.css), then paste the direction's values over the defaults
    - [assets/components.css](assets/components.css)
-5. **Build with the classes.** Markup for each component is in [references/components.md](references/components.md), including Tailwind setup.
-6. **Look at the result** in a browser, in light and dark, at 1280 px and 375 px. If you cannot, say so.
+5. **For a public page, make a focal visual** with [references/visuals.md](references/visuals.md). Text alone is not enough there. Tools and forms do not need one.
+6. **Build with the classes.** Markup for each component is in [references/components.md](references/components.md), including Tailwind setup.
+7. **Look at the result** in a browser, in light and dark, at 1280 px and 375 px. If you cannot, say so.
 
 For a React project that needs more than the base set (date picker, OTP input, tree view, tool call card), see [references/affectui.md](references/affectui.md).
 
@@ -38,6 +39,18 @@ Use a token for every color, size, space, radius, and shadow. A raw value in a c
 | Depth | Border or background step for things on the page, shadow only for things that float | A gray shadow under every card |
 | Numbers | `tabular-nums`, right-aligned in tables | Digits that jump when they change |
 | Icons | One outline set, one stroke width, 16-20 px, `currentColor` | Emoji, or mixed icon styles |
+
+## Two kinds of screens
+
+Calm is right for tools, but the same calm makes a public page look empty. Decide which one this is:
+
+| | Tool: dashboard, settings, list | Public page: landing, portfolio, shop |
+|---|---|---|
+| Largest text | `--text-xl`, or one key number | `--text-2xl` or larger |
+| Section headings | `--text-lg` | `--text-xl` to `--text-2xl` |
+| Focal point | The key data | A large visual from the subject |
+| Color | Accent on controls only | Also one full-width `ui-band` |
+| Space between sections | 2-3 rem | 5-8 rem |
 
 ## Hierarchy test
 

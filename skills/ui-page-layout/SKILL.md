@@ -11,7 +11,7 @@ Weak pages usually come from stacking components before deciding what matters. D
 
 1. **Write three lines before any code**, and show them to the user in your reply:
    - Job: the one thing a person must be able to do or learn here
-   - First look: the single element that gets the most size and space
+   - First look: the single element that gets the most size and space. On a public page this is a visual from the subject together with the headline, never the headline alone
    - Content: the real items on the page, most important first
 2. **Pick a blueprint** in [references/blueprints.md](references/blueprints.md). Change it where the content asks for it. The user's own layout wins.
 3. **Build the structure in plain HTML** with real content: `header`, `nav`, `main`, `section`, one `h1`. It should make sense without CSS.
@@ -54,6 +54,8 @@ Weak pages usually come from stacking components before deciding what matters. D
 - **Contrast in size.** The most important element should be at least twice the size of the next. Four equal boxes say nothing.
 - **Uneven splits.** 2:1 or 3:2 looks intentional; 1:1 fits only true comparisons.
 - **One left edge.** Align headings, text, and controls to it. Center only short, isolated content such as a sign-in form or an empty state.
+- **No accidental emptiness.** Space around something looks intentional; half a hero with nothing in it looks unfinished. Fill it with the focal visual or let the text use the width.
+- **Keep related things close.** In a wide row, a name on the far left and its price on the far right are hard to connect. Limit such lists to about 48 rem or use two columns.
 - **Vary the rhythm.** Two neighboring sections should not have the same shape. Follow a wide image with a narrow text, or a dense table with an open area.
 - **Group by space first,** then a line, then a background, and only then a box.
 - **Let content set the count.** Two strong points beat six weak ones. Do not fill a row of three with an invented third.

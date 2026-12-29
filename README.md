@@ -6,7 +6,14 @@ Skills for AI coding agents such as Claude Code, written so that smaller, cheape
 
 ![Demo page: a pottery studio's kiln dashboard in light mode](demo/preview-light.png)
 
-The [demo page](demo/index.html) uses only the files from these skills: plain HTML, CSS, and JavaScript, with no framework or animation library. Clone the repo and serve it locally to try the motion.
+The [demo page](demo/index.html) uses only the files from these skills: plain HTML, CSS, and JavaScript, with no framework or animation library. To try the motion, deploy it to Vercel or run it locally:
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Flelianto%2Fskill-the-pain)
+
+```bash
+node demo/build.mjs
+npx serve dist
+```
 
 | Skill | Use it for | What it brings |
 |---|---|---|
@@ -236,7 +243,7 @@ Use backend-api-quality to check whether the orders API is ready to release
 ## Structure
 
 ```text
-demo/                      Example page built with the skills
+demo/                      Example page built with the skills, and its build script
 skills/
 ├── ui-foundation/         assets: tokens.css, components.css
 ├── ui-motion/             assets: motion.css, motion.js

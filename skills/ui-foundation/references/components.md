@@ -88,6 +88,14 @@ Tones: `accent`, `success`, `warning`, `danger`, or none. The word carries the m
 
 Use a panel only when a group needs its own surface. A heading and space are often enough. Never put a panel inside a panel.
 
+## Band
+
+```html
+<section class="ui-band full"><div class="inner">...</div></section>
+```
+
+One section in the dark palette breaks up a long, light page. Use it once, for the part people should remember, such as opening hours, the main proof, or the last call to action. All components inside adapt by themselves. Give the inner element the same width as the rest of the page.
+
 ## Menu
 
 ```html
@@ -117,6 +125,8 @@ The browser handles opening, Escape, clicking outside, and the top layer. Positi
 ```
 
 Open with `showModal()` and close with `close()`, never by adding the `open` attribute: only `showModal()` traps focus and blocks the page behind. In React, call them from an effect or event handler through a ref.
+
+Do not close a form dialog on a click outside: one slip erases what the person typed. Escape also closes a dialog, so keep the values until the form is sent instead of resetting it in the `close` event.
 
 ## Toast
 

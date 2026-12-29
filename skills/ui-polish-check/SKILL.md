@@ -34,7 +34,7 @@ Wait until animations have finished, or fading text is reported as low contrast.
 
 ## 3. Look at screenshots
 
-Take one at 1280 px and one at 375 px. Answer each question with yes or no, naming what you see:
+Take one at 1280 px and one at 375 px. Wait for animations to finish first. Write down an answer to each question, yes or no, naming what you see. Clean scripts do not mean a good design; this step decides it.
 
 1. Is there one clear focal point?
 2. Do related things sit closer together than unrelated things?
@@ -42,10 +42,11 @@ Take one at 1280 px and one at 375 px. Answer each question with yes or no, nami
 4. Is there only one filled primary button in view?
 5. Is every text readable and nothing cut off, overlapping, or wrapped badly?
 6. Do radii, borders, shadows, and icons look like one family?
-7. Would someone recognize what this product is about with the logo covered?
-8. Is all content real and specific?
+7. On a public page: is there a strong visual, and does no large area look empty by accident?
+8. Would someone recognize what this product is about with the logo covered?
+9. Is all content real and specific? No promises the user did not give you, such as "same-day service" or "free parts".
 
-Every "no" needs a fix. If question 7 is a "no", the page is generic: change the focal element or the content, not just the colors.
+Every "no" needs a fix. If question 7 or 8 is a "no", the page is plain or generic: change the focal element or the content, not just the colors.
 
 ## 4. Try it
 
@@ -57,12 +58,13 @@ Every "no" needs a fix. If question 7 is a "no", the page is generic: change the
 
 ## 5. Fix and repeat
 
-Fix in this order: broken, unreadable, unclear, inconsistent, plain. Prefer changing a token or base component to patching one page. Run the scripts again after fixing. Two rounds are usually enough; stop when the scripts are clean and all eight answers are "yes".
+Fix in this order: broken, unreadable, unclear, inconsistent, plain. Prefer changing a token or base component to patching one page. Run the scripts again after fixing. Two rounds are usually enough; stop when the scripts are clean and all nine answers are "yes".
 
 ## Report
 
 ```markdown
 **Checked:** source scan, page check at 1280 light, 1280 dark, 375
+**Visual review:** 9 of 9 yes; focal point is the large kiln curve next to the temperature
 **Fixed:** 3 errors (transition-all, two low-contrast labels), uneven spacing in the header
 **Left as is:** 1 warning, 100vh in the print view
 **Not checked:** real phone, screen reader

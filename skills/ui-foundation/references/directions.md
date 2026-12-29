@@ -12,6 +12,14 @@ Choose by subject, not by habit. If two fit, take the one you would use less oft
 
 Fonts are suggestions available on Google Fonts. Load at most two families and only the weights in use, keep the fallback, and ask before adding an external request to a project that has none.
 
+If the page must work offline or without external requests, web fonts are out and plain system text looks bland at large sizes. Give headings a stack with character instead:
+
+| Mood | `--font-display` |
+|---|---|
+| Warm, crafted | `"Iowan Old Style", "Palatino Linotype", Palatino, serif` |
+| Confident, solid | `"Avenir Next Condensed", "Bahnschrift", "Arial Narrow", sans-serif` |
+| Friendly | `ui-rounded, "Hiragino Maru Gothic ProN", "Segoe UI Variable Display", sans-serif` |
+
 ## Workshop
 
 ```css

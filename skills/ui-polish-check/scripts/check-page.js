@@ -68,6 +68,18 @@
       add("Control without a name", el);
     }
   }
+  // A page with a big headline is a public page: its first screen needs something to look at
+  const h1 = document.querySelector("h1");
+  if (h1 && innerWidth >= 900 && parseFloat(getComputedStyle(h1).fontSize) >= 36) {
+    const share = [...document.querySelectorAll("img, svg, video, canvas, picture, [data-visual]")].filter(visible).map((el) => {
+      const box = el.getBoundingClientRect();
+      const width = Math.min(box.right, innerWidth) - Math.max(box.left, 0);
+      const top = box.top + scrollY;
+      const height = Math.min(top + box.height, innerHeight) - Math.max(top, 0);
+      return width > 0 && height > 0 ? (width * height) / (innerWidth * innerHeight) : 0;
+    });
+    if (Math.max(0, ...share) < 0.08) out.push("First screen has no focal visual: add a photo, the product, or a drawing of the subject");
+  }
   for (const img of document.images) if (img.complete && !img.naturalWidth) add("Broken image", img, img.src);
   if (document.querySelectorAll("h1").length !== 1) out.push(`Expected one h1, found ${document.querySelectorAll("h1").length}`);
   return out.length ? out : ["No problems found"];

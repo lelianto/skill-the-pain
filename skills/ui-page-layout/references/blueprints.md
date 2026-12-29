@@ -31,7 +31,9 @@ Sketches show the wide layout. On narrow screens, everything stacks from top to 
 | [Main action] again, with what happens next      |
 ```
 
-- Show the real product or subject in the first screen. A stock photo or an abstract blob says nothing.
+- Show the real product or subject in the first screen, at 40 to 50% of the width. A stock photo or an abstract blob says nothing. Without a photo, draw one object from the subject in SVG; `ui-foundation` explains how in `references/visuals.md`.
+- Give one section a different background across the full width, so the page has a rhythm.
+- For a local business, make the practical facts easy to find: prices, opening hours, address.
 - The headline names the result: "Know when every kiln is ready", not "Reimagine your workflow".
 - Use proof only if the user supplies it. Otherwise leave the section out and say so.
 - Write "Start free" only if that is true, and keep the same wording for the action everywhere.
