@@ -4,9 +4,9 @@
 
 Skills for AI coding agents such as Claude Code, written so that smaller, cheaper models can follow them too: ready-to-copy files, exact values, and scripts that check the result instead of advice to "make it beautiful". Install one or all.
 
-![Demo page: a pottery studio's kiln dashboard in light mode](demo/preview-light.png)
+![Demo page: a pottery kiln at 1,240 degrees, with glazed pots, bent cones, and the temperature curve](demo/preview-light.png)
 
-The [demo page](demo/index.html) uses only the files from these skills: plain HTML, CSS, and JavaScript, with no framework or animation library. To try the motion, deploy it to Vercel or run it locally:
+The [demo page](demo/index.html) was built by Claude Haiku, a small and inexpensive model, using these skills. A larger model wrote the brief, tested the result, and sent back problems for Haiku to fix. Press Play to watch a firing, or drag along the curve: the kiln glows, the glaze melts, and the cones bend at their temperatures. It is plain HTML, CSS, and JavaScript, with no framework or animation library. To try the motion, deploy it to Vercel or run it locally:
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Flelianto%2Fskill-the-pain)
 

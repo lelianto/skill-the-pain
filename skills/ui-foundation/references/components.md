@@ -150,6 +150,8 @@ The browser handles opening, Escape, clicking outside, and the top layer. Positi
 
 Open with `showModal()` and close with `close()`, never by adding the `open` attribute: only `showModal()` traps focus and blocks the page behind. In React, call them from an effect or event handler through a ref.
 
+Never set `display` on a dialog or popover itself, only on `dialog[open]` or `:popover-open`. Otherwise it stays on the page while closed, and an invisible one swallows clicks.
+
 Do not close a form dialog on a click outside: one slip erases what the person typed. Escape also closes a dialog, so keep the values until the form is sent instead of resetting it in the `close` event.
 
 ## Toast

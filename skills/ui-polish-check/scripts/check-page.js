@@ -68,6 +68,19 @@
       add("Control without a name", el);
     }
   }
+  // A closed dialog or an invisible overlay can lie on top and swallow every click
+  if (!document.querySelector("dialog:modal")) {
+    for (const el of document.querySelectorAll("a[href], button, select, input, textarea")) {
+      const box = el.getBoundingClientRect();
+      const x = box.left + box.width / 2, y = box.top + box.height / 2;
+      if (!visible(el) || x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) continue;
+      const top = document.elementFromPoint(x, y);
+      if (!top || el.contains(top) || top.contains(el) || el.labels?.length) continue;
+      let faint = false;
+      for (let n = top; n; n = n.parentElement) if (Number(getComputedStyle(n).opacity) < 0.05) faint = true;
+      if (faint) add("Cannot be clicked", el, `(under an invisible <${top.localName}${top.id && "#" + top.id}>)`);
+    }
+  }
   // A page with a big headline is a public page: its first screen needs something to look at
   const h1 = document.querySelector("h1");
   if (h1 && innerWidth >= 900 && parseFloat(getComputedStyle(h1).fontSize) >= 36) {

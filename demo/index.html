@@ -6,6 +6,7 @@
 <title>Firings - Northlight Studio</title>
 <meta name="description" content="Demo page for skill-the-pain: a pottery studio's kiln dashboard built with plain HTML, CSS, and JavaScript." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231b6355'/%3E%3Ccircle cx='12' cy='13' r='5' fill='%23fff'/%3E%3C/svg%3E" />
+<script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch { /* storage blocked */ }</script>
 <link rel="stylesheet" href="../skills/ui-foundation/assets/tokens.css" />
 <link rel="stylesheet" href="../skills/ui-foundation/assets/components.css" />
 <link rel="stylesheet" href="../skills/ui-motion/assets/motion.css" />
@@ -25,92 +26,233 @@
     --font-text: "Avenir Next", "Segoe UI Variable Text", "Segoe UI", ui-sans-serif, sans-serif;
     --font-display: "Avenir Next", "Segoe UI Variable Display", "Segoe UI", ui-sans-serif, sans-serif;
   }
-  .page { display: grid; gap: var(--s8); max-width: 72rem; margin: 0 auto; padding: var(--s6) var(--s6) var(--s16); }
-  .top { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); }
-  .brand { display: flex; align-items: center; gap: var(--s2); font-weight: 600; white-space: nowrap; }
-  .brand svg { flex: none; width: 1.5rem; height: 1.5rem; color: var(--accent); }
-  .actions { display: flex; gap: var(--s2); }
-
-  .now { display: grid; grid-template-columns: minmax(15rem, 1fr) 2.4fr; gap: var(--s8); align-items: end; }
-  .now h1 { color: var(--muted); font-size: var(--text-md); font-weight: 500; letter-spacing: 0; }
-  .temp { margin: var(--s2) 0 var(--s3); font: 600 clamp(3.5rem, 2.4rem + 4.5vw, 6rem)/0.95 var(--font-display); letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
-  .now p { color: var(--muted); }
-  .curve { width: 100%; height: auto; overflow: visible; }
-  .curve text { fill: var(--muted); font-size: 12px; }
-  .curve .grid { stroke: var(--line); }
-  .curve .plan { fill: none; stroke: var(--line-control); stroke-dasharray: 3 5; }
-  .curve .real { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
-  .curve .dot { fill: var(--accent); stroke: var(--bg); stroke-width: 4; }
-
-  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); padding: var(--s4); border-bottom: 1px solid var(--line); }
-  .ui-table a { color: inherit; font-weight: 550; text-decoration-color: var(--line-control); text-underline-offset: 3px; }
-  .ui-table td:last-child { width: 1%; }
-  .form { display: grid; gap: var(--s4); margin-top: var(--s4); }
-  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); }
-  @media (max-width: 44rem) {
-    .page { padding: var(--s4) var(--s4) var(--s12); }
-    .now { grid-template-columns: 1fr; gap: var(--s6); }
-    .curve text { font-size: 22px; }
-    .opt, #theme { display: none; } /* the page still follows the system theme */
-    .ui-table :is(th, td) { padding-inline: var(--s3); }
-  }
 </style>
+<link rel="stylesheet" href="demo.css" />
 </head>
 <body>
 <div class="page">
   <header class="top">
-    <span class="brand">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8M9 3c0 3-4 4.500-4 9.500C5 17 8 21 12 21s7-4 7-8.500C19 7.500 15 6 15 3" /><path d="M5.500 11h13" /></svg>
-      Northlight Studio
-    </span>
+    <div class="brand-row">
+      <span class="brand">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8M9 3c0 3-4 4.5-4 9.5C5 17 8 21 12 21s7-4 7-8.5C19 7.5 15 6 15 3" /><path d="M5.5 11h13" /></svg>
+        <span>Northlight<span class="brand-rest"> Studio</span></span>
+      </span>
+      <span class="ui-badge credit">Built with Claude Haiku</span>
+    </div>
     <div class="actions">
-      <button class="ui-btn m-press" id="theme" type="button"><span>Dark mode</span></button>
-      <button class="ui-btn m-press" data-variant="primary" id="new" type="button"><span>Schedule firing</span></button>
+      <button class="ui-btn m-press" data-icon-only id="theme" type="button" aria-label="Dark mode" aria-pressed="false">
+        <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" /></svg>
+        <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" hidden aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" /></svg>
+      </button>
+      <button class="ui-btn m-press" data-variant="primary" id="new" type="button"><span>Schedule<span class="hide-sm"> firing</span></span></button>
     </div>
   </header>
 
-  <main style="display: contents">
-    <section class="now" aria-labelledby="now-title">
-      <div>
+  <main class="stack">
+    <section class="hero" aria-labelledby="now-title">
+      <div class="readout">
         <h1 id="now-title">Kiln 2 is firing now</h1>
-        <div class="temp">1,084°</div>
-        <p>On schedule. Reaches 1,240° at about 16:40, then holds for 45 minutes.</p>
+        <p class="temp" id="temp" aria-live="off">1,084°</p>
+        <p class="status" id="status"></p>
       </div>
-      <svg class="curve" viewBox="0 0 720 230" role="img" aria-label="Temperature climbed from 20 to 1,084 degrees since 07:00 and follows the plan">
-        <path class="grid" d="M0 40H720M0 110H720M0 180H720" />
-        <text x="0" y="32">1,200°</text><text x="0" y="102">600°</text><text x="0" y="172">0°</text>
-        <path class="plan" d="M60 178C160 160 200 128 280 112C360 100 430 82 500 54C540 38 560 35 580 35H620C650 60 680 95 716 128" />
-        <path class="real m-draw" pathLength="1" d="M60 178C160 160 200 128 280 112C360 100 430 82 500 54" />
-        <circle class="dot" cx="500" cy="54" r="8" />
-        <text x="60" y="215">07:00</text><text x="280" y="215">11:00</text><text x="478" y="215">Now</text><text x="665" y="215">18:00</text>
-      </svg>
+
+      <div class="controls">
+        <button class="ui-btn m-press" data-variant="primary" id="play" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="play-icon" d="M8 5v14l11-7z" /></svg><span id="play-label">Play</span></button>
+        <fieldset class="ui-segmented speed m-thumb">
+          <legend class="sr-only">Playback speed</legend>
+          <label><input type="radio" name="speed" value="1" checked />1x</label>
+          <label><input type="radio" name="speed" value="4" />4x</label>
+        </fieldset>
+        <button class="ui-btn m-press" id="live" type="button" aria-label="Live: return to 15:20"><span>Live</span></button>
+      </div>
+
+      <div class="chart-block">
+        <div class="plot">
+          <svg class="chart-svg" viewBox="0 0 720 340" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1">
+                <stop class="area-a" offset="0" />
+                <stop class="area-b" offset="1" />
+              </linearGradient>
+              <clipPath id="pastClip"><rect id="clip" x="0" y="0" width="0" height="340" /></clipPath>
+            </defs>
+            <path class="grid" d="M0 188.6H720M0 61.2H720" />
+            <path class="phase-line" d="M90 40V316M530 40V316M580 40V316M625 40V316" />
+            <path class="axis" d="M0 316H720" />
+            <path class="plan" id="plan" d="" />
+            <path class="area" id="area" d="" clip-path="url(#pastClip)" />
+            <path class="past" id="past" pathLength="1" d="" stroke-dasharray="0 1" />
+            <line class="guide" id="guide" x1="0" x2="0" y1="40" y2="316" />
+            <circle class="dot" id="dot" cx="0" cy="316" r="8" />
+          </svg>
+          <span class="axis-label axis-1200" aria-hidden="true">1,200°</span>
+          <span class="axis-label axis-600" aria-hidden="true">600°</span>
+          <output class="scrub-label" id="label" for="scrub" aria-hidden="true"></output>
+          <input class="scrub" id="scrub" type="range" min="420" max="1140" step="1" value="920" aria-label="Firing time" aria-valuetext="15:20, 1,084 degrees" />
+        </div>
+        <div class="ticks" aria-hidden="true"><span>07:00</span><span>11:00</span><span>15:00</span><span>19:00</span></div>
+      </div>
+
+      <div class="phases-block">
+        <div class="phases">
+          <ol class="phase-list">
+            <li><button class="phase-btn" type="button" data-phase="0"><span class="phase-name">Drying</span><span class="phase-time">07:00</span></button></li>
+            <li><button class="phase-btn" type="button" data-phase="1"><span class="phase-name">Climb</span><span class="phase-time">08:30</span></button></li>
+            <li><button class="phase-btn" type="button" data-phase="2"><span class="phase-name">Glaze melt</span><span class="phase-time">15:50</span></button></li>
+            <li><button class="phase-btn" type="button" data-phase="3"><span class="phase-name">Hold</span><span class="phase-time">16:40</span></button></li>
+            <li><button class="phase-btn" type="button" data-phase="4"><span class="phase-name">Cooling</span><span class="phase-time">17:25</span></button></li>
+          </ol>
+          <span class="phase-marker" id="marker" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <figure class="kiln-block m-enter">
+        <svg class="kiln-svg" viewBox="0 0 600 560" role="img" aria-labelledby="kiln-title kiln-desc">
+          <title id="kiln-title">Cutaway of the kiln</title>
+          <desc id="kiln-desc">A front cutaway with three shelves, eight pots and three cones. The chamber glows with the temperature, the glaze melts to celadon, and the cones bend over one by one.</desc>
+          <defs>
+            <pattern id="bricks" width="48" height="24" patternUnits="userSpaceOnUse">
+              <rect class="brick-face" width="48" height="24" />
+              <path class="brick" d="M0 .5H48M0 12.5H48M12 .5V12.5M36 .5V12.5M24 12.5V24.5" />
+            </pattern>
+            <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16" /></filter>
+            <radialGradient id="backGlow" cx="0.5" cy="0.45" r="0.7">
+              <stop id="glowCore" offset="0" stop-color="rgb(43 38 35)" />
+              <stop id="glowMid" offset="0.5" stop-color="rgb(30 26 24)" />
+              <stop id="glowEdge" offset="1" stop-color="rgb(18 14 12)" />
+            </radialGradient>
+            <linearGradient id="shade" x1="0" x2="1" y1="0" y2="0">
+              <stop id="shadeA" offset="0" stop-color="rgb(201 146 95)" />
+              <stop id="shadeB" offset="0.5" stop-color="rgb(180 124 82)" />
+              <stop id="shadeC" offset="1" stop-color="rgb(110 70 41)" />
+            </linearGradient>
+            <linearGradient id="pool" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0.4" stop-color="black" stop-opacity="0" />
+              <stop id="poolB" offset="1" stop-color="rgb(29 77 61)" stop-opacity="0.9" />
+            </linearGradient>
+          </defs>
+
+          <ellipse class="floor" cx="300" cy="500" rx="270" ry="12" />
+          <rect class="shell-brick" x="30" y="30" width="540" height="440" rx="18" fill="url(#bricks)" />
+          <rect id="halo" x="60" y="70" width="480" height="340" rx="24" fill="black" opacity="0" filter="url(#soft)" />
+          <rect class="shell" x="30" y="30" width="540" height="440" rx="18" />
+          <rect class="steel" x="26" y="120" width="9" height="16" rx="2" />
+          <rect class="steel" x="26" y="300" width="9" height="16" rx="2" />
+          <rect class="steel" x="565" y="220" width="10" height="18" rx="2" />
+          <rect class="steel" x="268" y="14" width="64" height="12" rx="3" />
+          <path class="shell" d="M276 17H324M276 21H324" />
+          <rect class="kiln-base" x="60" y="470" width="480" height="18" rx="5" />
+
+          <!-- Chamber: back wall, side walls, ceiling and floor in perspective -->
+          <rect id="back" x="110" y="110" width="380" height="260" fill="url(#backGlow)" />
+          <polygon class="wall" points="80,90 110,110 110,370 80,390" />
+          <polygon class="wall" points="520,90 490,110 490,370 520,390" />
+          <polygon class="wall" points="80,90 520,90 490,110 110,110" />
+          <polygon class="wall" points="80,390 520,390 490,370 110,370" />
+          <g id="glow-over">
+            <polygon class="glow-over" points="80,90 110,110 110,370 80,390" />
+            <polygon class="glow-over" points="520,90 490,110 490,370 520,390" />
+            <polygon class="glow-over" points="80,90 520,90 490,110 110,110" />
+            <polygon class="glow-over" points="80,390 520,390 490,370 110,370" />
+          </g>
+          <g id="coils"></g>
+
+          <!-- Shelves: a top face, a thick front edge, and posts -->
+          <polygon class="shelf-top" points="80,190 520,190 490,176 110,176" />
+          <rect class="shelf-edge" x="80" y="190" width="440" height="7" />
+          <rect class="post" x="88" y="197" width="7" height="83" />
+          <rect class="post" x="505" y="197" width="7" height="83" />
+          <polygon class="shelf-top" points="80,280 520,280 490,266 110,266" />
+          <rect class="shelf-edge" x="80" y="280" width="440" height="7" />
+          <rect class="post" x="88" y="287" width="7" height="65" />
+          <rect class="post" x="505" y="287" width="7" height="65" />
+          <polygon class="shelf-top" points="80,352 520,352 490,338 110,338" />
+          <rect class="shelf-edge" x="80" y="352" width="440" height="7" />
+          <rect class="post" x="88" y="359" width="7" height="31" />
+          <rect class="post" x="505" y="359" width="7" height="31" />
+
+          <g id="pots"></g>
+          <g id="cones"></g>
+          <polygon class="frame" points="80,90 520,90 520,390 80,390" />
+        </svg>
+        <ul class="cones">
+          <li class="cone-chip"><span>1,160°</span><span class="chip-state">Standing</span></li>
+          <li class="cone-chip"><span>1,220°</span><span class="chip-state">Standing</span></li>
+          <li class="cone-chip"><span>1,240°</span><span class="chip-state">Standing</span></li>
+        </ul>
+        <figcaption class="kiln-caption">The glaze melts between 1,150° and 1,240°. Each cone bends when its temperature is reached and stays bent.</figcaption>
+      </figure>
     </section>
 
-    <section class="ui-panel" aria-labelledby="list-title">
+    <section class="ui-panel firings" aria-labelledby="list-title">
       <div class="bar">
         <h2 id="list-title">Firings</h2>
-        <fieldset class="ui-segmented m-thumb" id="filter" style="--count: 3">
+        <fieldset class="ui-segmented m-thumb" id="filter">
           <legend class="sr-only">Show firings</legend>
-          <label><input type="radio" name="f" value="all" checked />All</label>
-          <label><input type="radio" name="f" value="Planned" />Planned</label>
-          <label><input type="radio" name="f" value="Done" />Done</label>
+          <label><input type="radio" name="f" value="all" checked /><span>All</span><span class="count" data-count="all">5</span></label>
+          <label><input type="radio" name="f" value="Planned" /><span>Planned</span><span class="count" data-count="Planned">2</span></label>
+          <label><input type="radio" name="f" value="Done" /><span>Done</span><span class="count" data-count="Done">1</span></label>
         </fieldset>
       </div>
       <div class="ui-table-wrap">
         <table class="ui-table">
-          <thead><tr><th>Load</th><th class="opt">Kiln</th><th class="opt">Starts</th><th class="num">Peak</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead>
+          <thead><tr>
+            <th aria-sort="none"><button class="sort" type="button" data-key="load"><span>Load</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4" /></svg></button></th>
+            <th class="opt">Kiln</th>
+            <th class="opt">Starts</th>
+            <th class="num" aria-sort="none"><button class="sort" type="button" data-key="peak"><span>Peak</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4" /></svg></button></th>
+            <th>Status</th>
+            <th><span class="sr-only">Actions</span></th>
+          </tr></thead>
           <tbody id="rows"></tbody>
         </table>
       </div>
+      <div class="ui-empty" id="empty" hidden>
+        <h3>No firings in this view</h3>
+        <p>Nothing matches this filter right now.</p>
+        <button class="ui-btn m-press" type="button" id="show-all"><span>Show all firings</span></button>
+      </div>
     </section>
   </main>
+
+  <footer class="foot">
+    <p>Built by Claude Haiku, a small and inexpensive AI model, with the <a href="https://github.com/lelianto/skill-the-pain">skill-the-pain</a> skills. Northlight Studio is fictional.</p>
+  </footer>
 </div>
 
 <div class="ui-menu m-pop" id="menu" popover>
-  <button type="button" data-act="Duplicated">Duplicate</button>
+  <button type="button" data-act="up">Move up</button>
+  <button type="button" data-act="down">Move down</button>
   <hr />
-  <button type="button" data-act="Removed" data-danger>Remove</button>
+  <button type="button" data-act="duplicate">Duplicate</button>
+  <hr />
+  <button type="button" data-act="remove" data-danger>Remove</button>
 </div>
+
+<dialog class="detail" id="detail" aria-labelledby="detail-title">
+  <div class="detail-head">
+    <h2 id="detail-title"></h2>
+    <button class="ui-btn m-press" data-icon-only type="button" id="detail-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+  </div>
+  <div class="detail-body" id="detail-body">
+    <span class="ui-badge" id="detail-badge"></span>
+    <svg class="detail-curve" viewBox="0 0 320 120" aria-hidden="true" focusable="false">
+      <path class="axis" d="M6 112H314" />
+      <path class="curve m-draw" id="detail-curve" pathLength="1" d="" />
+    </svg>
+    <dl class="facts">
+      <div><dt>Kiln</dt><dd id="detail-kiln"></dd></div>
+      <div><dt>Starts</dt><dd id="detail-start"></dd></div>
+      <div><dt>Peak</dt><dd id="detail-peak"></dd></div>
+    </dl>
+    <p class="detail-notes" id="detail-notes"></p>
+  </div>
+  <nav class="detail-nav" aria-label="Move between firings">
+    <button class="ui-btn m-press" type="button" id="prev"><span>Previous</span></button>
+    <span class="pos" id="pos"></span>
+    <button class="ui-btn m-press" type="button" id="next"><span>Next</span></button>
+  </nav>
+</dialog>
 
 <dialog class="ui-dialog m-dialog" id="dialog" aria-labelledby="dialog-title">
   <h2 id="dialog-title">Schedule a firing</h2>
@@ -118,7 +260,7 @@
     <div class="ui-field">
       <label for="load">Load</label>
       <input class="ui-input" id="load" name="load" autocomplete="off" aria-describedby="load-note" />
-      <p class="ui-hint" id="load-note">What goes in, for example "Tenmoku bowls".</p>
+      <p class="ui-hint" id="load-note" data-default='What goes in, for example "Tenmoku bowls".'>What goes in, for example "Tenmoku bowls".</p>
     </div>
     <div class="pair">
       <div class="ui-field">
@@ -127,9 +269,17 @@
       </div>
       <div class="ui-field">
         <label for="peak">Peak temperature</label>
-        <input class="ui-input" id="peak" name="peak" inputmode="numeric" value="1240" />
+        <input class="ui-input" id="peak" name="peak" inputmode="numeric" value="1240" aria-describedby="peak-note" />
+        <p class="ui-hint" id="peak-note" data-default="Between 600° and 1,300°.">Between 600° and 1,300°.</p>
       </div>
     </div>
+    <figure class="preview">
+      <svg viewBox="0 0 320 120" aria-hidden="true" focusable="false">
+        <path class="axis" d="M6 112H314" />
+        <path class="curve" id="preview-curve" d="" />
+      </svg>
+      <figcaption id="preview-caption" class="ui-hint"></figcaption>
+    </figure>
     <div class="ui-dialog-actions">
       <button class="ui-btn m-press" type="button" id="cancel"><span>Cancel</span></button>
       <button class="ui-btn m-press" type="submit" data-variant="primary" id="save"><span>Schedule firing</span></button>
@@ -138,101 +288,8 @@
 </dialog>
 
 <div class="ui-toasts" id="toasts" role="status"></div>
+<p class="sr-only" id="announce" aria-live="polite"></p>
 
-<script type="module">
-  import { leave, glide, swapText } from "../skills/ui-motion/assets/motion.js";
-  const $ = (id) => document.getElementById(id);
-  const tone = { Firing: "accent", Planned: "", Done: "success", Cracked: "danger" };
-  const data = [
-    ["Celadon tea bowls", "Kiln 2", "Today, 07:00", "1,240°", "Firing"],
-    ["Bisque, evening class", "Kiln 1", "Today, 18:00", "1,000°", "Planned"],
-    ["Ash glaze test tiles", "Kiln 1", "Tomorrow, 08:30", "1,280°", "Planned"],
-    ["Stoneware dinner plates", "Kiln 2", "Mon, 07:15", "1,260°", "Done"],
-    ["Large moon jar", "Kiln 2", "Sat, 06:00", "1,220°", "Cracked"],
-  ];
-  const rows = $("rows");
-  let current;
-
-  function addRow([load, kiln, start, peak, status], first) {
-    const tr = document.createElement("tr");
-    tr.dataset.status = status;
-    tr.innerHTML = `<td><a href="#"></a></td><td class="opt"></td><td class="opt"></td><td class="num"></td><td><span class="ui-badge"></span></td>
-      <td><button class="ui-btn m-press" data-icon-only data-size="sm" type="button" popovertarget="menu"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.750"/><circle cx="12" cy="12" r="1.750"/><circle cx="19" cy="12" r="1.750"/></svg></button></td>`;
-    tr.querySelector("a").textContent = load;
-    tr.children[1].textContent = kiln;
-    tr.children[2].textContent = start;
-    tr.children[3].textContent = peak;
-    const badge = tr.querySelector(".ui-badge");
-    badge.textContent = status;
-    badge.dataset.tone = tone[status];
-    const more = tr.querySelector("button");
-    more.ariaLabel = `Actions for ${load}`;
-    more.addEventListener("click", () => (current = tr));
-    first ? rows.prepend(tr) : rows.append(tr);
-  }
-  data.forEach((d) => addRow(d));
-
-  const applyFilter = () => {
-    const value = document.querySelector("#filter :checked").value;
-    for (const tr of rows.children) tr.hidden = value !== "all" && tr.dataset.status !== value;
-  };
-  $("filter").addEventListener("change", () => glide(rows, applyFilter));
-
-  function toast(text, undo) {
-    const el = document.createElement("div");
-    el.className = "ui-toast m-item";
-    el.innerHTML = `<span></span><button class="ui-btn m-press" data-size="sm" type="button"><span></span></button>`;
-    el.firstChild.textContent = text;
-    el.querySelector("button span").textContent = undo ? "Undo" : "Dismiss";
-    el.querySelector("button").onclick = () => { undo?.(); leave(el); };
-    $("toasts").append(el);
-    let timer = setTimeout(() => leave(el), 6000);
-    el.onpointerenter = () => clearTimeout(timer);
-    el.onpointerleave = () => (timer = setTimeout(() => leave(el), 3000));
-  }
-
-  $("menu").addEventListener("click", (e) => {
-    const act = e.target.closest("[data-act]")?.dataset.act;
-    if (!act || !current) return;
-    $("menu").hidePopover();
-    const row = current, next = row.nextSibling, name = row.querySelector("a").textContent;
-    if (act === "Removed") {
-      glide(rows, () => row.remove());
-      toast(`Removed ${name}`, () => glide(rows, () => rows.insertBefore(row, next)));
-    } else {
-      glide(rows, () => addRow([`${name} (copy)`, "Kiln 1", "Not set", "1,240°", "Planned"], true));
-      toast(`Duplicated ${name}`);
-    }
-  });
-
-  $("new").onclick = () => $("dialog").showModal();
-  $("cancel").onclick = () => $("dialog").close();
-  $("load").oninput = () => { if ($("load").value.trim()) note(); };
-  function note(error) {
-    $("load-note").className = error ? "ui-error" : "ui-hint";
-    $("load-note").textContent = error ?? 'What goes in, for example "Tenmoku bowls".';
-    error ? $("load").setAttribute("aria-invalid", "true") : $("load").removeAttribute("aria-invalid");
-  }
-  $("form").onsubmit = async (e) => {
-    e.preventDefault();
-    if ($("save").ariaBusy === "true") return;
-    const load = $("load").value.trim();
-    if (!load) { note("Enter what goes into the kiln."); $("load").focus(); return; }
-    $("save").ariaBusy = "true";
-    await new Promise((r) => setTimeout(r, 700)); // stands in for the request
-    $("save").ariaBusy = "false";
-    $("dialog").close();
-    glide(rows, () => { addRow([load, $("kiln").value, "Not set", `${Number($("peak").value).toLocaleString("en")}°`, "Planned"], true); applyFilter(); });
-    e.target.reset();
-    toast(`Scheduled ${load}`);
-  };
-
-  $("theme").onclick = () => {
-    const root = document.documentElement;
-    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-    root.dataset.theme = dark ? "light" : "dark";
-    swapText($("theme").firstElementChild, dark ? "Dark mode" : "Light mode");
-  };
-</script>
+<script type="module" src="app.js"></script>
 </body>
 </html>
