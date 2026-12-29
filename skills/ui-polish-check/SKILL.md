@@ -40,7 +40,7 @@ Take one at 1280 px and one at 375 px. Wait for animations to finish first. Writ
 2. Do related things sit closer together than unrelated things?
 3. Do the left edges line up?
 4. Is there only one filled primary button in view?
-5. Is every text readable and nothing cut off, overlapping, or wrapped badly?
+5. Is every text readable and nothing cut off, overlapping, or wrapped badly? Does each highlight sit on the option that is really selected?
 6. Do radii, borders, shadows, and icons look like one family?
 7. On a public page: is there a strong visual, and does no large area look empty by accident?
 8. Would someone recognize what this product is about with the logo covered?

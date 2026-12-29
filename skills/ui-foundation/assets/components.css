@@ -124,10 +124,10 @@ select.ui-input {
   box-shadow: var(--shadow-raised);
   transform: translateX(calc(var(--index) * 100%));
 }
-.ui-segmented:has(> :nth-child(2) :checked) { --index: 1; }
-.ui-segmented:has(> :nth-child(3) :checked) { --index: 2; }
-.ui-segmented:has(> :nth-child(4) :checked) { --index: 3; }
-.ui-segmented:has(> :nth-child(5) :checked) { --index: 4; }
+.ui-segmented:has(> label:nth-of-type(2) :checked) { --index: 1; }
+.ui-segmented:has(> label:nth-of-type(3) :checked) { --index: 2; }
+.ui-segmented:has(> label:nth-of-type(4) :checked) { --index: 3; }
+.ui-segmented:has(> label:nth-of-type(5) :checked) { --index: 4; }
 
 /* Badge -------------------------------------------------------------- */
 .ui-badge {

@@ -55,14 +55,38 @@ For an error, set `aria-invalid="true"` on the input, change the note's class to
 
 ```html
 <fieldset class="ui-segmented m-thumb" style="--count: 3">
+  <legend class="sr-only">Time range</legend>
   <label><input type="radio" name="view" value="day" checked />Day</label>
   <label><input type="radio" name="view" value="week" />Week</label>
   <label><input type="radio" name="view" value="month" />Month</label>
-  <legend class="sr-only">Time range</legend>
 </fieldset>
 ```
 
-For two to five short options. `--count` must match, and labels come before the legend because the thumb counts positions. Use a select for more options, and links styled as tabs for separate pages.
+For two to five short options. `--count` must match the number of labels. Use a select for more options, and links styled as tabs for separate pages.
+
+## Theme switch
+
+```html
+<button class="ui-btn m-press" data-icon-only type="button" id="theme" aria-label="Dark mode" aria-pressed="false"><!-- moon icon --></button>
+```
+
+```js
+const root = document.documentElement;
+const button = document.querySelector("#theme");
+const isDark = () => (root.dataset.theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
+button.setAttribute("aria-pressed", isDark());
+button.addEventListener("click", () => {
+  root.dataset.theme = isDark() ? "light" : "dark";
+  button.setAttribute("aria-pressed", isDark());
+  try { localStorage.setItem("theme", root.dataset.theme); } catch { /* storage blocked */ }
+});
+```
+
+Use an icon, not words, so the header still fits on a phone. Put this in `<head>`, before the styles, so the saved choice applies without a flash:
+
+```html
+<script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
+```
 
 ## Badge
 
